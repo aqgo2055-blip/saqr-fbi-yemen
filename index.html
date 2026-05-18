@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>-𓏺ᯓ𓆩𖡡⊀𝐅𝐁I 𝐘𝐄𝐌𝐄𝐍 ⦠ 𓏺𖡡𓆪.𓏺</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cyber: linear-gradient(135deg, #030712 0%, #0b1528 100%);
+            --cyber-cyan: #00f2fe;
+            --cyber-pink: #ff007f;
+            --gold-glow: #ffb703;
+            --yemen-red: #da291c;
+            --yemen-white: #ffffff;
+            --yemen-black: #000000;
+            --panel-bg: rgba(15, 23, 42, 0.85);
+            --border-glow: rgba(0, 242, 254, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-cyber);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            overflow-x: hidden;
+        }
+
+        /* حاوية الامبراطورية الرقمية */
+        .emperor-hub {
+            width: 100%;
+            max-width: 450px;
+            background: var(--panel-bg);
+            border-radius: 30px;
+            border: 2px solid var(--border-glow);
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 30px rgba(0, 242, 254, 0.1);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        /* مشغل القرآن الكريم بعلم اليمن النابض */
+        .quran-console {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 20px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .quran-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            color: var(--gold-glow);
+            font-size: 14px;
+            text-shadow: 0 0 5px rgba(255, 183, 3, 0.3);
+        }
+
+        /* العلم اليمني المخصص داخل الدائرة الخضراء المؤشرة */
+        .quran-flag-indicator {
+            width: 38px;
+            height: 24px;
+            border-radius: 4px;
+            background: linear-gradient(to bottom, var(--yemen-red) 33.3%, var(--yemen-white) 33.3% 66.6%, var(--yemen-black) 66.6%);
+            box-shadow: 0 0 5px rgba(255,255,255,0.2);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .quran-console.playing-state {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quran-console.playing-state .quran-flag-indicator {
+            box-shadow: 0 0 15px #10b981;
+            animation: pulseYemen 1.5s infinite;
+        }
+
+        @keyframes pulseYemen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* الهيدر القيادي والتاج الملكي */
+        .emperor-head {
+            margin-bottom: 25px;
+        }
+
+        .crown-animation {
+            font-size: 40px;
+            color: var(--gold-glow);
+            display: block;
+            margin-bottom: -5px;
+            animation: crownFloat 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 2px 10px rgba(255,183,3,0.5));
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        /* دائرة صقر الاحترافية مع علم اليمن الخرافي بالداخل */
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #090d16;
+            border: 3px solid var(--cyber-cyan);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+            margin: 0 auto 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--cyber-cyan);
+            z-index: 2;
+        }
+
+        /* علم اليمن المدمج بشكل احترافي أسفل الاسم داخل الدائرة */
+        .avatar-flag-mini {
+            width: 40px;
+            height: 12px;
+            background: linear-gradient(to bottom, var(--yemen-red) 33.3%, var(--yemen-white) 33.3% 66.6%, var(--yemen-black) 66.6%);
+            margin-top: 4px;
+            border-radius: 2px;
+            z-index: 2;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* الاسم والزخرفة الملحمية المطروحة */
+        .identity-fbi {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+        }
+
+        .identity-divider {
+            width: 90%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--cyber-cyan), transparent);
+            margin: 12px auto;
+        }
+
+        .identity-subtitle {
+            font-size: 13.5px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        /* مصفوفة الأزرار المنسدلة */
+        .button-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .matrix-block {
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .matrix-trigger {
+            width: 100%;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* التعديل الاحترافي لضبط الخط كخط آية قرآنية واضح وعريض ورهيب */
+        .ruqaa-title {
+            font-family: 'Amiri', serif;
+            font-size: 19px; 
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* لمسة ذهبية خاصة لمسك الختام بنفس الخط القرآني الفخم */
+        .gold-ruqaa-title {
+            font-family: 'Amiri', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gold-glow);
+            text-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .matrix-trigger .left-side {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .matrix-trigger .left-side i {
+            color: var(--cyber-cyan);
+            font-size: 16px;
+        }
+
+        .matrix-trigger .chevron-side {
+            font-size: 12px;
+            color: #475569;
+            transition: transform 0.3s;
+        }
+
+        /* فتح القوائم بتأثير متوهج */
+        .matrix-block.is-expanded {
+            border-color: var(--cyber-cyan);
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .matrix-block.is-expanded .chevron-side {
+            transform: rotate(180deg);
+            color: var(--cyber-cyan);
+        }
+
+        .matrix-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out;
+            padding: 0 16px;
+        }
+
+        .matrix-block.is-expanded .matrix-menu {
+            max-height: 600px;
+            padding-bottom: 15px;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* لوحة العرض الخاصة بالنبذة والخدمات */
+        .data-display-board {
+            text-align: right;
+            padding: 10px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .data-row {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            line-height: 1.6;
+        }
+
+        .data-row i {
+            color: var(--cyber-pink);
+            font-size: 14px;
+            width: 16px;
+        }
+
+        .sub-heading-services {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--gold-glow);
+            margin: 10px 0 5px 0;
+            text-shadow: 0 0 5px rgba(255,183,3,0.2);
+        }
+
+        /* أزرار الروابط والقنوات بستايل التليجرام المميز */
+        .premium-link-btn {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .premium-link-btn:active {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--cyber-cyan);
+            transform: scale(0.98);
+        }
+
+        .premium-badge-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* الختام النوراني بخط الرقعة */
+        .khatima-text-area {
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+            color: #f8fafc;
+            line-height: 2;
+            text-align: center;
+            padding: 15px 10px;
+            background: rgba(255, 183, 3, 0.03);
+            border-radius: 12px;
+            border: 1px dashed rgba(255, 183, 3, 0.2);
+        }
+
+        /* البصمة المائية عند الضغط */
+        .click-ripple {
+            position: absolute;
+            border: 2px solid var(--cyber-cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: rippleAnim 0.4s ease-out forwards;
+        }
+
+        @keyframes rippleAnim {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 80px; height: 80px; opacity: 0; }
+        }
+
+        .emperor-footer {
+            margin-top: 35px;
+            font-size: 11px;
+            color: #4b5563;
+            letter-spacing: 1px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emperor-hub">
+
+        <div class="quran-console" id="quranConsole" onclick="toggleQuranEngine()">
+            <div class="quran-label">
+                <i class="fa-solid fa-star-and-crescent"></i>
+                <span id="quranConsoleName">تنشيط صوت القرآن الكريم</span>
+            </div>
+            <div class="quran-flag-indicator" id="quranConsoleIcon"></div>
+        </div>
+        <audio id="quranAudioPlayer" src="https://server8.mp3quran.net/afs/001.mp3" loop></audio>
+
+        <div class="emperor-head">
+            <span class="crown-animation">👑</span>
+            <div class="avatar-container">
+                <span class="avatar-name">صقر</span>
+                <div class="avatar-flag-mini"></div>
+            </div>
+            <h1 class="identity-fbi">-𓏺ᯓ𓆩𖡡⊀𝐅𝐁𝚲 𝐘𝐄𝐌𝐄𝐍 ⦠ 𓏺𖡡𓆪.𓏺</h1>
+            <div class="identity-divider"></div>
+            <p class="identity-subtitle">المطور والمبرمج صقر لتطوير والتعديل والبرمجة</p>
+        </div>
+
+        <div class="button-matrix">
+
+            <div class="matrix-block">
+                <button class="matrix-trigger" onclick="toggleBlock(this)">
+                    <div class="left-side">
+                        <i class="fa-solid fa-address-card"></i>
+                        <span class="ruqaa-title">نبذة عن المطور</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-side"></i>
+                </button>
+                <div class="matrix-menu">
+                    <div class="menu-list">
+                        <div class="data-display-board">
+                            <div class="data-row"><i class="fa-solid fa-crown"></i>الاسم: الإمبراطور صقر اليمني</div>
+                            <div class="data-row"><i class="fa-solid fa-calendar-days"></i>العمر: 22 عاماً من العطاء البرمجي</div>
+                            <div class="data-row"><i class="fa-solid fa-bolt"></i>بيثون تصميم وتعديل واحتراف كامل</div>
+                            <div class="data-row"><i class="fa-solid fa-cubes"></i>اسكتشوير تصميم وتعديل تطبيقات الأندرويد</div>
+                            <div class="data-row"><i class="fa-solid fa-shield-halved"></i>كسر وفك وتعديل تطبيقات وتخطي الحمايات</div>
+                            <div class="data-row"><i class="fa-solid fa-chart-line"></i>مطور نشاء ومتطور بشكل جبار لا يقف أمامه عائق</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-block">
+                <button class="matrix-trigger" onclick="toggleBlock(this)">
+                    <div class="left-side">
+                        <i class="fa-solid fa-gears"></i>
+                        <span class="ruqaa-title">خدماتي البرمجية والهجومية</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-side"></i>
+                </button>
+                <div class="matrix-menu">
+                    <div class="menu-list">
+                        <div class="data-display-board">
+                            <div class="sub-heading-services">🛡️ الخدمات التطويرية والدفاعية</div>
+                            <div class="data-row"><i class="fa-solid fa-code"></i>تصميم تطبيقات اسكتشوير من الصفر</div>
+                            <div class="data-row"><i class="fa-solid fa-unlock-keyhole"></i>تعديل وفك وكسر حماية التطبيقات الذكية</div>
+                            <div class="data-row"><i class="fa-brands fa-python"></i>كتابة سكربتات متقدمة بلغة البيثون</div>
+                            <div class="data-row"><i class="fa-solid fa-terminal"></i>تشغيل وتجهيز الأدوات على كافة البيئات والتيرمكس</div>
+                            <div class="data-row"><i class="fa-solid fa-robot"></i>تصميم بوتات تلجرام خدمية وإدارية ومتاجر متكاملة</div>
+                            <div class="data-row"><i class="fa-brands fa-whatsapp"></i>تصميم بوتات واتساب تفاعلية متطورة</div>
+                            <div class="data-row"><i class="fa-solid fa-layer-group"></i>بناء سكربتات هجينة بلغة جافا + بيثون</div>
+                            
+                            <div class="sub-heading-services">⚡ الجانب الغير الأخلاقي والسيطرة</div>
+                            <div class="data-row"><i class="fa-solid fa-skull-crossbones"></i>تطير حسابات انستجرام بثغرات نشطة</div>
+                            <div class="data-row"><i class="fa-solid fa-user-slash"></i>تطير حسابات فيسبوك وإزالتها نهائياً</div>
+                            <div class="data-row"><i class="fa-solid fa-message"></i>تطير حسابات واتساب وقنوات واتساب هجومية</div>
+                            <div class="data-row"><i class="fa-solid fa-ban"></i>تطير قنوات وبوتات تلجرام المخالفة والمستهدفة</div>
+                            <div class="data-row"><i class="fa-solid fa-shield-virus"></i>تصميم أدوات شد بلاغات اسبام مكثفة وسريعة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-block">
+                <button class="matrix-trigger" onclick="toggleBlock(this)">
+                    <div class="left-side">
+                        <i class="fa-solid fa-photo-film"></i>
+                        <span class="ruqaa-title">لمتابعة قنواتي ومنصاتي الرسمية</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-side"></i>
+                </button>
+                <div class="matrix-menu">
+                    <div class="menu-list">
+                        <a href="https://youtube.com/@fbi_yemen?si=S8LGqNomXtA_1hLp" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🔴 <span>قناتي اليوتيوب الرسمية والاهم</span></div>
+                            <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029Vb6skzt7DAWv40VP4W1Y" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🟢 <span>القناة الاولى واتساب</span></div>
+                            <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbBYaSKEQIasGg7kVV2q" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🌟 <span>القناة الثانية واتساب</span></div>
+                            <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbBJW6k4IBhA7kY40b0f" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🔥 <span>القناة الثالثة واتساب</span></div>
+                            <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        </a>
+                        <a href="https://t.me/SUPER_SMS_5" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">💎 <span>القناة الاولى تلجرام</span></div>
+                            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                        </a>
+                        <a href="https://t.me/llllollllllol" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">⚡ <span>القناة الثانية تلجرام</span></div>
+                            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                        </a>
+                        <a href="https://t.me/hIIIIIIIIIIIIIIIIIIIYY" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🚀 <span>القناة الثالثة تلجرام</span></div>
+                            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                        </a>
+                        <a href="https://t.me/YEEMEEN_BOT" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🏪 <span>البوت الأول متجر</span></div>
+                            <i class="fa-solid fa-store" style="color: var(--gold-glow)"></i>
+                        </a>
+                        <a href="https://t.me/BAND2020BOT" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🤖 <span>البوت الثاني متجر</span></div>
+                            <i class="fa-solid fa-robot" style="color: var(--cyber-cyan)"></i>
+                        </a>
+                        <a href="https://t.me/HACKER_AHMED_lll56BOT" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🛡️ <span>البوت الثالث متجر</span></div>
+                            <i class="fa-solid fa-shield-halved" style="color: var(--cyber-pink)"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-block">
+                <button class="matrix-trigger" onclick="toggleBlock(this)">
+                    <div class="left-side">
+                        <i class="fa-solid fa-comments"></i>
+                        <span class="ruqaa-title">تواصل مباشر مع الامبراطور صقر</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-side"></i>
+                </button>
+                <div class="matrix-menu">
+                    <div class="menu-list">
+                        <a href="https://wa.me/967714414564" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">💬 <span>للتواصل عبر الواتساب1</span></div>
+                            <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        </a>
+                        <a href="https://wa.me/967779553651" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">📱 <span>للتواصل عبر الواتساب2</span></div>
+                            <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                        </a>
+                        <a href="https://t.me/YEMEN5_YMbot" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">👑 <span>للتواصل عبر التلجرام1</span></div>
+                            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                        </a>
+                        <a href="https://t.me/VIlllllllllllP" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">🔮 <span>للتواصل عبر التلجرام2</span></div>
+                            <i class="fa-brands fa-telegram" style="color: #0088cc;"></i>
+                        </a>
+                        <a href="https://www.instagram.com/fbi_._yemen?igsh=bmQ1OWR5dnY5ajFw" target="_blank" class="premium-link-btn">
+                            <div class="premium-badge-icon">📸 <span>للتواصل عبر الانستجرام</span></div>
+                            <i class="fa-brands fa-instagram" style="color: #e1306c;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-block" style="border-color: rgba(255, 183, 3, 0.3);">
+                <button class="matrix-trigger" onclick="toggleBlock(this)">
+                    <div class="left-side">
+                        <i class="fa-solid fa-book-quran" style="color: var(--gold-glow);"></i>
+                        <span class="gold-ruqaa-title" style="color: var(--gold-glow);">مسك الختام وآية كريم</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron-side" style="color: var(--gold-glow);"></i>
+                </button>
+                <div class="matrix-menu">
+                    <div class="menu-list">
+                        <div class="khatima-text-area">
+                            اللَّهُمَّ اجْعَلْ عَمَلَنَا كُلَّهُ صَالِحاً، وَاجْعَلْهُ لِوَجْهِكَ خَالِصاً.<br>
+                            <span style="font-size: 22px; color: var(--gold-glow); display:block; margin: 10px 0;">«وَمَا رَمَيْتَ إِذْ رَمَيْتَ وَلَكِنَّ اللَّهَ رَمَى»</span>
+                            - صَدَقَ اللَّهُ الْعَظِيمُ -
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+
+        <div class="emperor-footer">
+            RIGHTS RESERVED &copy; 2026<br>
+            -𓏺ᯓ𓆩𖡡⊀𝐅𝐁I 𝐘𝐄𝐌𝐄𝐍 ⦠ 𓏺𖡡𓆪.𓏺
+        </div>
+
+    </div>
+
+    <script>
+        // دالة إصدار الصوت التفاعلي السريع والناري عند الضغط
+        function playCyberClickSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(1100, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.05);
+                
+                gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.05);
+            } catch(e) {}
+        }
+
+        // دالة التحكم في الأكورديون وفتح المجموعات المنسدلة
+        function toggleBlock(button) {
+            playCyberClickSound();
+            
+            const currentBlock = button.parentElement;
+            const allBlocks = document.querySelectorAll('.matrix-block');
+            
+            allBlocks.forEach(block => {
+                if (block !== currentBlock) {
+                    block.classList.remove('is-expanded');
+                }
+            });
+
+            currentBlock.classList.toggle('is-expanded');
+        }
+
+        // تأثير البصمة المائية واللمسة الرقيقة على الشاشة
+        document.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = e.pageX + 'px';
+            ripple.style.top = e.pageY + 'px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 400);
+        });
+
+        // تشغيل وإيقاف تشغيل ملف القرآن الكريم بشكل آمن ومستقر
+        function toggleQuranEngine() {
+            const player = document.getElementById('quranAudioPlayer');
+            const consoleBox = document.getElementById('quranConsole');
+            const textElement = document.getElementById('quranConsoleName');
+
+            playCyberClickSound();
+
+            if (player.paused) {
+                player.play().then(() => {
+                    consoleBox.classList.add('playing-state');
+                    textElement.innerText = 'إيقاف صوت القرآن الكريم';
+                }).catch(err => {
+                    alert("فضلاً اضغط مرة أخرى على الشاشة لتفعيل تشغيل الصوت بامتياز");
+                });
+            } else {
+                player.pause();
+                consoleBox.classList.remove('playing-state');
+                textElement.innerText = 'تنشيط صوت القرآن الكريم';
+            }
+        }
+    </script>
+</body>
+</html>
